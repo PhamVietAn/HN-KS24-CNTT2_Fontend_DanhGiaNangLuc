@@ -123,11 +123,130 @@ button:disabled {
   margin: 16px 0;
 }
 
+.filters input,
+.filters select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  min-width: 0;
+}
+
+.filters input {
+  flex: 1 1 220px;
+}
+
 .pagination {
   display: flex;
   gap: 12px;
   align-items: center;
   margin-top: 16px;
+}
+
+/* Logo trên header: bấm để về /products */
+.app-brand {
+  color: #fff;
+  text-decoration: none;
+}
+
+.app-brand:hover {
+  opacity: .85;
+}
+
+/* Nút dùng chung cho mọi trang */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.btn-primary {
+  background: #c01b1b;
+  border-color: #c01b1b;
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #a31616;
+}
+
+.btn-outline {
+  background: #fff;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.btn-danger-outline {
+  background: #fff;
+  border-color: #fca5a5;
+  color: #dc2626;
+}
+
+.btn-danger-outline:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Khối nền trắng: bảng sản phẩm, form */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .06);
+}
+
+table.card {
+  overflow: hidden;
+}
+
+thead tr {
+  background: #f8fafc;
+}
+
+/* Form thêm / sửa */
+.form-card {
+  margin-top: 16px;
+  padding: 24px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 /* Mobile: mỗi sản phẩm là một thẻ */
@@ -168,5 +287,38 @@ button:disabled {
 
   .page-head {
     flex-wrap: wrap;
+  }
+
+  .page-head h1 {
+    font-size: 24px;
+  }
+
+  .filters input,
+  .filters select {
+    flex: 1 1 100%;
+  }
+
+  /* bảng thành các thẻ: bỏ nền chung, mỗi dòng là một thẻ trắng */
+  table.card {
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  tr {
+    background: #fff;
+  }
+
+  .form-card {
+    padding: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions .btn {
+    flex: 1;
+    justify-content: center;
   }
 }

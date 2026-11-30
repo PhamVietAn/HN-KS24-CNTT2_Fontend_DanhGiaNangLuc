@@ -10,7 +10,7 @@ function validate(f) {
     const e = {};
     const name = f.name.trim();
     if (name.length < 3 || name.length > 100) e.name = 'Tên phải từ 3 đến 100 ký tự';
-    if (!/^[A-Z]{3}-\d{4}$/.test(f.sku)) e.sku = 'SKU phải đúng dạng ABC-1234';
+    if (!/^[A-Z]{3}\d{5}$/.test(f.sku)) e.sku = 'SKU phải đúng dạng ABC12345 (3 chữ in hoa + 5 chữ số)';
     if (!f.category) e.category = 'Vui lòng chọn danh mục';
     const price = Number(f.price);
     if (f.price.trim() === '' || !(price > 0)) e.price = 'Giá phải là số lớn hơn 0';
@@ -19,9 +19,9 @@ function validate(f) {
     return e;
 }
 
-function Field({ name, label, error, children }) {
+function Field({ name, label, error, wide, children }) {
     return (
-        <div className="field">
+        <div className={wide ? 'field field-wide' : 'field'}>
             <label htmlFor={name}>{label}</label>
             {children}
             {error && <p className="field-error" data-testid={`field-error-${name}`}>{error}</p>}
@@ -84,16 +84,41 @@ export default function ProductFormPage() {
         }
     }
 
-    if (loadState === 'loading') return <p data-testid="loading">Đang tải...</p>;
-    if (loadState === 'notfound') return <p>Không tìm thấy sản phẩm</p>;
-    if (loadState === 'error') return <p data-testid="error-message">Không tải được sản phẩm</p>;
+    // Quay lại trang trước trong app (giữ nguyên từ khoá, bộ lọc, trang của danh sách);
+    // nếu mở thẳng link /products/new thì không có trang trước → về /products.
+    function goBack() {
+        if (window.history.state?.idx > 0) navigate(-1);
+        else navigate('/products');
+    }
+
+    const title = isEdit ? 'Sửa sản phẩm' : 'Thêm sản phẩm';
+    const head = (
+        <div className="page-head">
+            <h1>{title}</h1>
+            <button type="button" className="btn btn-outline" data-testid="back-button" onClick={goBack}>
+                ← Quay lại
+            </button>
+        </div>
+    );
+
+    if (loadState !== 'ready') {
+        return (
+            <>
+                {head}
+                {loadState === 'loading' && <p data-testid="loading">Đang tải...</p>}
+                {loadState === 'notfound' && <p className="error-box">Không tìm thấy sản phẩm</p>}
+                {loadState === 'error' && <p data-testid="error-message" className="error-box">Không tải được sản phẩm</p>}
+            </>
+        );
+    }
 
     return (
         <>
-            <div style={{ maxWidth: '600px', margin: '0 auto', backgroundColor: '#ffffff', padding: '24px', borderRadius: '8px' }}>
-                <h1>{isEdit ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}</h1>
+            {head}
+            <div className="card form-card">
                 <form data-testid="product-form" onSubmit={handleSubmit} noValidate>
-                    <Field name="name" label="Tên" error={errors.name}>
+                    <div className="form-grid">
+                    <Field name="name" label="Tên" error={errors.name} wide>
                         <input id="name" name="name" value={form.name} onChange={handleChange} />
                     </Field>
                     <Field name="sku" label="SKU" error={errors.sku}>
@@ -114,14 +139,20 @@ export default function ProductFormPage() {
                     <Field name="status" label="Trạng thái" error={errors.status}>
                         <select id="status" name="status" value={form.status} onChange={handleChange}>
                             <option value="active">Đang bày bán</option>
-                            <option value="inactive">Tạm ngừng bán</option>
+                            <option value="inactive">Tạm ngưng bán</option>
                         </select>
-                        </Field>
+                    </Field>
+                    </div>
 
                     {errors.form && <p className="error-box">{errors.form}</p>}
-                    <button type="submit" data-testid="submit-button" disabled={saving}>
-                        {saving ? 'Đang lưu...' : 'Lưu'}
-                    </button>
+                    <div className="form-actions">
+                        <button type="button" className="btn btn-outline" data-testid="cancel-button" onClick={goBack} disabled={saving}>
+                            Huỷ
+                        </button>
+                        <button type="submit" className="btn btn-primary" data-testid="submit-button" disabled={saving}>
+                            {saving ? 'Đang lưu...' : 'Lưu'}
+                        </button>
+                    </div>
                 </form>
             </div>
         </>

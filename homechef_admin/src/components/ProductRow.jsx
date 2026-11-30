@@ -16,12 +16,14 @@ export default function ProductRow({ product, categoryName, onEdit, onDelete }) 
       </td>
       <td data-label="Trạng thái">
         <span data-testid="product-status" className={isActive ? 'badge badge-green' : 'badge badge-gray'}>
-          {isActive ? 'Đang bày bán' : 'Tạm ngừng bán'}
+          {isActive ? 'Đang bày bán' : 'Tạm ngưng bán'}
         </span>
       </td>
       <td data-label="Thao tác">
-        <button type="button" data-testid="edit-button" onClick={() => onEdit?.(product)} style={{backgroundColor: '#ffffff', color: '#000000', borderRadius: '6px', border: '1px solid #ccc', padding: '6px 12px', marginRight: '6px'}}>Sửa</button>
-        <button type="button" data-testid="delete-button" onClick={() => onDelete?.(product)} style={{backgroundColor: '#ffffff', color: '#ff0000', borderRadius: '6px', border: '1px solid #ff0000', padding: '6px 12px'}}>Xoá</button>
+        <div className="row-actions">
+          <button type="button" className="btn btn-outline btn-sm" data-testid="edit-button" onClick={() => onEdit?.(product)}>Sửa</button>
+          <button type="button" className="btn btn-danger-outline btn-sm" data-testid="delete-button" onClick={() => onDelete?.(product)}>Xoá</button>
+        </div>
       </td>
     </tr>
   );

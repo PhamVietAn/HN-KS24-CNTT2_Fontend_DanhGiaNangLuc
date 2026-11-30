@@ -4,9 +4,9 @@ export default function ProductTable({ products, categories = [], onEdit, onDele
     const nameOf = (id) => categories.find((c) => c.id === id)?.name;
 
     return (
-        <table data-testid="product-table" style={{ borderRadius: '8px', overflow: 'hidden', width: '100%' }}>
+        <table data-testid="product-table" className="card">
             <thead>
-                <tr style={{ backgroundColor: '#f5f5f5' }}>
+                <tr>
                     <th>Tên</th>
                     <th>SKU</th>
                     <th>Danh mục</th>
@@ -16,7 +16,7 @@ export default function ProductTable({ products, categories = [], onEdit, onDele
                     <th>Thao tác</th>
                 </tr>
             </thead>
-            <tbody style={{ backgroundColor: '#ffffff' }}>
+            <tbody>
                 {products.map((p) => (
                     <ProductRow key={p.id} product={p} categoryName={nameOf(p.category)} onEdit={onEdit} onDelete={onDelete} />
                 ))}
